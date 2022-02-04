@@ -10,27 +10,27 @@ At first we need a file in /lib/systemd/system/
 
 This file we fill with the follow _code_ and save this file `ctrl`&`x`
 
+````
+[Unit]
 
-   _[Unit]_
+Description=Bluebattery Service
 
-   _Description=Bluebattery Service_
-
-   _After=multi-user.target_
+After=multi-user.target
  
-   _[Service]_
+[Service]
 
-   _ExecStart=/usr/bin/python3 /usr/local/bin/bb_mqtt aa:bb:cc:dd:ee:ff #Mac des BB ist optional!_
+ExecStart=/usr/bin/python3 /usr/local/bin/bb_mqtt aa:bb:cc:dd:ee:ff #Mac is optional!
  
-   _[Install]_
+[Install]
 
-   _WantedBy=multi-user.target_
-
+WantedBy=multi-user.target
+````
 
 At the next stepp we have to make this file executable for root and readable for users
 
 `sudo chmod 644 /lib/systemd/system/bluebattery.service`
 
-Now it's possible to start/stop with
+Now it's possible to start/stop the deamon with
 
 `sudo systemctl start bluebattery`
 

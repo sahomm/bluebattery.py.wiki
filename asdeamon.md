@@ -8,16 +8,36 @@ At first we need a file in /lib/systemd/system/
 
 `sudo nano /lib/ststemd/system/bluebattery.service`
 
-This file we fill with the follow code and save this file `ctrl`&`x`
+This file we fill with the follow _code_ and save this file `ctrl`&`x`
 
-``[Unit]
-Description=Bluebattery Service
-After=multi-user.target
+
+   _[Unit]_
+
+   _Description=Bluebattery Service_
+
+   _After=multi-user.target_
  
-[Service]
-ExecStart=/usr/bin/python3 /usr/local/bin/bb_mqtt aa:bb:cc:dd:ee:ff #Mac des BB ist optional! 
+   _[Service]_
+
+   _ExecStart=/usr/bin/python3 /usr/local/bin/bb_mqtt aa:bb:cc:dd:ee:ff #Mac des BB ist optional!_
  
-[Install]
-WantedBy=multi-user.target``
+   _[Install]_
+
+   _WantedBy=multi-user.target_
 
 
+At the next stepp we have to make this file executable for root and readable for users
+
+`sudo chmod 644 /lib/systemd/system/bluebattery.service`
+
+Now it's possible to start/stop with
+
+`sudo systemctl start bluebattery`
+
+If you have any trouble you can see the status of the deamon with
+
+`sudo systemctl status bluebattery`
+
+if you want to start the service at system boot, you can turn it on like this
+
+`sudo systemctl enable bluebattery`
